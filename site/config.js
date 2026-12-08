@@ -44,7 +44,7 @@ window.SITE = {
     ] },
     { tipo: "local", ancora: "horario", menu: "Horário", titulo: "Quando funciona", texto: "Horário de exemplo. Como o negócio é fictício, não há endereço. No site de um cliente, aqui entram o endereço e o botão Como chegar.", avisos: ["Somente com hora marcada"] }
   ],
-  modulos: { agenda: { ativo: false, base: "https://agenda.pivasolutions.com.br/v1", empresa: "manicure-demo" } },
+  modulos: { agenda: { ativo: false, base: "https://agenda.pivasolutions.com.br/v1", empresa: "manicure" } },
 
   catalogo: { destaques: "Para começar", recolher: false },
   categorias: [
