@@ -1,0 +1,44 @@
+/* Dez Pontas (fictício): mesa de manicure fria e clara. A única cor forte é a do esmalte escolhido. */
+@font-face { font-family: Mulish; src: url("assets/fontes/mulish.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --fundo: #E9EFF1; --fundo-claro: #FFFFFF; --cor-texto: #17232B; --texto-suave: #4C5D67; --linha: #CBD7DC; --detalhe: #8FA3AD;
+  --destaque: #B0123B; --destaque-forte: #8A0C2D; --destaque-ativo: #8A0C2D; --destaque-texto: #FFFFFF; --realce: #DCE6EA; --realce-ativo: #CBD9DF;
+  --campo-borda: #6C808A; --campo-exemplo: #5C6F79; --veu: rgba(23, 35, 43, .5);
+  --fonte-titulo: Mulish, system-ui, sans-serif; --fonte-texto: Mulish, system-ui, sans-serif; --raio-botao: 10px; --raio-campo: 10px;
+}
+h1, h2, h3, .lista .preco, .perguntas summary, .subtotal strong, legend { font-weight: 900; letter-spacing: -.035em; }
+h1 { max-width: 12em; font-size: clamp(2rem, 7.4vw, 6.4rem); line-height: .95; }
+.lista .preco { font-size: 1.3rem; font-weight: 800; }
+.perguntas summary { font-size: 1.2rem; font-weight: 800; letter-spacing: -.015em; }
+.topo-logo span, .rodape-nome { font-weight: 900; letter-spacing: -.04em; }
+.local-grade { align-items: start; }
+.listas h4 { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+
+/* Ornamento: as dez unhas (assets/esmaltes.js) */
+main > .abertura { padding-block: clamp(28px, 5vw, 64px) clamp(56px, 8vw, 110px); }
+.abertura-grade { grid-template-columns: minmax(0, 1fr); gap: clamp(34px, 5vw, 64px); }
+.abertura-arte { width: 100%; aspect-ratio: auto; margin: 0; justify-self: stretch; min-height: 300px; }
+.unhas { display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; gap: clamp(8px, 1.4vw, 20px); }
+.unha { position: relative; width: calc(min(1, var(--t)) * 100%); aspect-ratio: 1 / 1.85; justify-self: center; border-radius: 50% 50% 44% 44% / 58% 58% 24% 24%; overflow: hidden; background: linear-gradient(#F7E4DD, #EBC3B7 70%, #F6E6E0 88%); box-shadow: 0 14px 22px -12px rgba(23, 35, 43, .5); }
+.unha:nth-child(5), .unha:nth-child(6) { aspect-ratio: 1 / 1.62; }
+.unha i { position: absolute; inset: 0; }
+.unha .tinta { animation: pincel .62s calc(var(--i) * 70ms) cubic-bezier(.5, .1, .2, 1) both; }
+.unha::before, .unha::after { content: ""; position: absolute; z-index: 1; }
+.unha::before { left: 19%; top: 14%; width: 13%; height: 56%; border-radius: 99px; background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .12)); }
+.unha::after { inset: 0; border-radius: inherit; box-shadow: inset -.5vw 0 1vw rgba(0, 0, 0, .28), inset .2vw 0 .5vw rgba(255, 255, 255, .25); }
+@keyframes pincel { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+.paleta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: clamp(26px, 3vw, 40px); }
+.paleta legend { float: left; margin-right: 12px; font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+.paleta label { position: relative; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 6px 16px 6px 9px; border: 2px solid var(--linha); border-radius: 10px; font-weight: 700; cursor: pointer; }
+.paleta b { width: 18px; height: 28px; border-radius: 50% 50% 40% 40% / 56% 56% 24% 24%; }
+.paleta input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.paleta label:has(:checked) { border-color: var(--destaque); background: var(--fundo-claro); }
+.paleta label:has(:focus-visible) { outline: 2px solid var(--destaque); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .abertura-texto { order: -1; }
+  .abertura-grade { gap: 34px; }
+  .unhas { grid-template-columns: repeat(5, 1fr); gap: 18px 12px; }
+  .unha { aspect-ratio: 1 / 1.4; }
+  .unha:nth-child(5), .unha:nth-child(6) { aspect-ratio: 1 / 1.25; }
+  .paleta legend { width: 100%; margin-bottom: 4px; }
+}
