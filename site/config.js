@@ -1,6 +1,6 @@
 /* Dez Pontas: negócio FICTÍCIO, demonstração do PIVA Serviços. Nome, textos e preços são inventados. */
 window.SITE = {
-  dominio: "manicure-demo.pivasolutions.com.br",
+  dominio: "manicure.pivasolutions.com.br",
   origem: "ficticio",
   indexar: false,
   demonstracao: "Demonstração do PIVA Serviços: este negócio, os textos e os preços são fictícios.",
